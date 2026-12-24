@@ -1,0 +1,13 @@
+name: k8n-tick
+on:
+  schedule:
+    # UTC 13:00-15:55 = 北京时间 21:00-23:55；每5分钟触发，云函数内部按 10/15 分钟 due 控制
+    - cron: "*/5 13-15 * * *"
+  workflow_dispatch:
+jobs:
+  tick:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Call CloudBase cron tick
+        run: |
+          curl -fsS -X POST -H "x-admin-key: ${{ secrets.K8N_ADMIN_KEY }}" "https://handsome-kite-d4gyqniem461387bf-1511073389.ap-shanghai.app.tcloudbase.com/api/cron/tick"
